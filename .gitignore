@@ -1,6 +1,2 @@
-node_modules/
-.expo/
-.vscode/
-dist/
-web-build/
+data_demo.json
 *.log

@@ -1,17 +1,13 @@
 # Change Log — Penanganan Perubahan & Bentrok Jadwal Kuliah (Portal Akademik UMM)
-**Eksperimen:** A (PRD saja; spesifikasi di `PRD.md`). **Platform AI:** Claude
+**Eksperimen:** A (PRD saja; spesifikasi di `README.md`).
 
-## v1.1.0 — 2026-11-23 (Implementasi Mobile Native / React Native)
+## v1.1.0 — 2026-12-16 (Penyesuaian Stack PHP + Database SQL)
 ### Ditambahkan
-- Struktur arsitektur modular React Native (TypeScript) berbasis *Separation of Concerns* (SoC) dan *Clean Architecture*.
-- Definisi tipe data kuat (*strongly typed*) pada `src/types/schedule.ts`.
-- Logika bisnis terisolasi (deteksi irisan jam bentrok & format waktu seragam FR-01/FR-03) pada `src/utils/scheduleLogic.ts`.
-- Layanan penyimpanan persisten asynchronous (`AsyncStorage`) pada `src/services/storage.ts` (FR-07).
-- *State management* terenkapsulasi melalui custom hook `src/hooks/useSchedule.ts`.
-- Komponen antarmuka modular: `Header`, `DemoBanner`, `ConflictAlert`, `ScheduleCard`, `Toast`.
-- Layar interaktif: `ScheduleScreen` dan `HistoryScreen` (FR-02, FR-04, FR-05, FR-06).
+- `README.md`: menyatukan dokumen PRD lengkap (FR-01 s.d. FR-07, persona, user stories, acceptance criteria) beserta instruksi deployment.
+- `index.php` & `config.php`: implementasi web menggunakan PHP 8 dengan arsitektur form POST/GET dan koneksi PDO MySQL (dilengkapi fallback JSON lokal agar dapat langsung diuji).
+- `database.sql`: skema database relasional MySQL (`mata_kuliah`, `sesi_kelas`, `jadwal_mahasiswa`, `riwayat_perubahan`) lengkap dengan data seed awal.
 
-## v1.0.0 — 2026-11-22 (iterasi pertama, 0 revisi)
+## v1.0.0 — 2026-11-22 (iterasi pertama)
 ### Ditambahkan
 - Jadwal kuliah dengan format waktu seragam (FR-01).
 - Notifikasi dan riwayat perubahan jadwal (FR-02).
@@ -19,12 +15,10 @@
 - Daftar sesi pengganti kelas paralel dosen yang sama; sesi yang menimbulkan bentrok baru dinonaktifkan (FR-04).
 - Pindah sesi dengan pembaruan langsung dan pencatatan riwayat (FR-05).
 - Banner perubahan: mata kuliah terdampak, bentrok, langkah lanjutan, status presensi (FR-06).
-- Persistensi localStorage (FR-07); tampilan responsif.
+- Persistensi data; tampilan responsif (FR-07).
 ### Keputusan & asumsi
-- HTML/CSS/JS tunggal tanpa dependensi; data contoh + tombol "Simulasikan perubahan" (mode demo, diberi penanda di UI).
 - Presensi mengikuti sesi yang dipilih (asumsi, perlu dikonfirmasi BAA).
 ### Known issues / batasan
-- Belum terhubung ke SIAKAD; tidak ada login; notifikasi hanya di dalam aplikasi.
-- Hanya satu skenario simulasi perubahan jadwal.
+- Belum terhubung ke SIAKAD; tidak ada login; tidak ada dialog konfirmasi modal sebelum pindah sesi; hanya satu skenario simulasi perubahan jadwal.
 ### Status Acceptance Criteria
-Belum diuji di browser: semua **Not Tested**.
+Belum diuji responden: **Not Tested**.
